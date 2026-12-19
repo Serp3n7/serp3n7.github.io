@@ -1,0 +1,90 @@
+/*
+ * Liquid glass surfaces. [data-glass] gets refraction from glass.js (Chromium) and this frosted base
+ * everywhere: a thin tint, backdrop blur and saturation, a bright upper rim, a softer lower rim, a
+ * diagonal sheen and a specular highlight that follows the pointer. .lg is the same edge and sheen
+ * for controls that sit on the flat ground (nothing behind them to bend).
+ */
+:root {
+  --lg-tint: 22%;
+  --lg-blur: 12px;
+  --lg-rim: rgba(255, 255, 255, .75);
+  --lg-rim-low: rgba(255, 255, 255, .22);
+  --lg-drop: 0 12px 32px -14px rgba(20, 20, 20, .35);
+}
+
+:is([data-glass], .lg) {
+  isolation: isolate;
+  background: color-mix(in oklab, var(--p-bg) var(--lg-tint), transparent);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.7) brightness(1.04);
+  backdrop-filter: blur(var(--lg-blur)) saturate(1.7) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 var(--lg-rim),
+    inset 0 -1px 0 var(--lg-rim-low),
+    inset 1px 0 0 rgba(255, 255, 255, .28),
+    inset -1px 0 0 rgba(255, 255, 255, .28),
+    inset 0 0 0 1px rgba(20, 20, 20, .06),
+    var(--lg-drop);
+  border-color: transparent;
+}
+/* glass that is not already placed sits in the flow; absolutely placed glass keeps its own position */
+:where([data-glass], .lg):not(.ly-float, .lg-strip) { position: relative; }
+/* the sheen and the pointer's highlight sit above the backdrop, under the content */
+:is([data-glass], .lg)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(120px 80px at var(--lg-x, 30%) var(--lg-y, 0%), rgba(255, 255, 255, .45), transparent 70%),
+    linear-gradient(135deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, .14));
+  transition: background-position .2s;
+}
+
+/* Chromium: the measured lens from glass.js, then a light frost on top */
+.lg-refract [data-glass] {
+  -webkit-backdrop-filter: var(--lg-filter, none) blur(1.5px) saturate(1.8) brightness(1.05);
+  backdrop-filter: var(--lg-filter, none) blur(1.5px) saturate(1.8) brightness(1.05);
+}
+
+/* the dark footer: a darker tint so the glass reads on the inverse ground */
+.ground-inverse :is([data-glass], .lg) {
+  background: color-mix(in oklab, var(--p-inv-bg) 40%, transparent);
+  --lg-rim: rgba(255, 255, 255, .35); --lg-rim-low: rgba(255, 255, 255, .1);
+}
+
+/* ---- the nav: a floating glass bar over the page ---- */
+header.nav { background: transparent; border-bottom: 0; }
+header.nav > .nav__bar[data-glass] {
+  /* the pill reaches past the .wrap by its own padding, so the logo and the button stay on the page's lines */
+  --lg-pad: var(--s-5);
+  width: min(100% - 2 * var(--gut) + 2 * var(--lg-pad), 1280px + 2 * var(--lg-pad));
+  height: calc(var(--nav) - 16px); margin-top: 8px; padding-inline: var(--lg-pad);
+  border-radius: 999px; --lg-tint: 64%;
+}
+@media (max-width: 639px) { header.nav > .nav__bar[data-glass] { --lg-pad: var(--s-4); height: calc(var(--nav) - 8px); margin-top: 4px; } }
+/* its hover panel and the phone sheet take the same glass, thicker */
+header.nav .nav__menu { background: color-mix(in oklab, var(--p-bg) 72%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-bottom: 0; }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__links { background: color-mix(in oklab, var(--p-bg) 70%, transparent); -webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6); }
+  .nav__toggle.lg { border: 0; border-radius: 999px; }
+}
+
+/* ---- the hero's portrait card, over the photograph ---- */
+.ly-float[data-glass] { --lg-tint: 74%; border: 0; color: var(--ink); }
+.ly-float[data-glass] .ly-float__row { color: var(--ink); }
+
+/* ---- the tool strip over the server photograph ---- */
+.lg-strip, .frame > .lg-strip {
+  position: absolute; z-index: 2; left: var(--s-5); bottom: var(--s-5);
+  display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-5);
+  border-radius: 999px; --lg-tint: 62%;
+}
+.lg-strip .ic { width: 28px; height: 28px; object-fit: contain; }
+@media (max-width: 639px) { .lg-strip { left: var(--s-3); bottom: var(--s-3); gap: var(--s-3); padding: var(--s-2) var(--s-4); } .lg-strip .ic { width: 22px; height: 22px; } }
+
+/* ---- secondary buttons: glass edge on the flat ground ---- */
+.btn.btn--secondary.lg { border-color: transparent; --lg-tint: 35%; }
+
+/* visitors who ask for less transparency get solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  :is([data-glass], .lg), header.nav .nav__menu, .nav.is-open .nav__links {
+    background: var(--p-bg); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}

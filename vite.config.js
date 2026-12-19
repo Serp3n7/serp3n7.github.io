@@ -1,8 +1,7 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
+// Static page: index.html plus the design kit in public/assets, served as plain files.
 export default defineConfig({
-  plugins: [react()],
-  base: '/', // Set the base path for the project
+  base: '/',
+  build: { modulePreload: { polyfill: false } },
 })
