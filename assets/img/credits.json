@@ -1,0 +1,117 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f205326-500.jpg",
+   "files": [
+    "photo-f205326-500.jpg"
+   ],
+   "id": "f205326",
+   "alt": "Cable closet bh",
+   "by": "Unknown author",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Cable_closet_bh.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f4244488-960.jpg",
+   "files": [
+    "photo-f4244488-500.jpg",
+    "photo-f4244488-960.jpg"
+   ],
+   "id": "f4244488",
+   "alt": "Panduit Pan-Net Cable Management System front",
+   "by": "BrokenSphere",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Panduit_Pan-Net_Cable_Management_System_front.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f32628639-960.jpg",
+   "files": [
+    "photo-f32628639-500.jpg",
+    "photo-f32628639-960.jpg"
+   ],
+   "id": "f32628639",
+   "alt": "Soldering workbench",
+   "by": "Windell Oskay from Sunnyvale, CA, USA",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Soldering_workbench.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f16007442-960.jpg",
+   "files": [
+    "photo-f16007442-500.jpg",
+    "photo-f16007442-960.jpg"
+   ],
+   "id": "f16007442",
+   "alt": "Electronics workbench",
+   "by": "James Bastow",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Electronics_workbench.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f6212692-960.jpg",
+   "files": [
+    "photo-f6212692-500.jpg",
+    "photo-f6212692-960.jpg"
+   ],
+   "id": "f6212692",
+   "alt": "CERN Server 03",
+   "by": "Florian Hirzinger - www.fh-ap.com",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f7988465-500.jpg",
+   "files": [
+    "photo-f7988465-500.jpg"
+   ],
+   "id": "f7988465",
+   "alt": "SZTE-JATIK, switch",
+   "by": "Xbspiro",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SZTE-JATIK,_switch.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f26575836-960.jpg",
+   "files": [
+    "photo-f26575836-500.jpg",
+    "photo-f26575836-960.jpg"
+   ],
+   "id": "f26575836",
+   "alt": "BalticServers data center",
+   "by": "BalticServers.com",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f20348432.jpg",
+   "files": [
+    "photo-f20348432-500.jpg",
+    "photo-f20348432-960.jpg",
+    "photo-f20348432-1280.jpg",
+    "photo-f20348432.jpg"
+   ],
+   "id": "f20348432",
+   "alt": "Wikimedia Foundation Servers-8055 13",
+   "by": "Victorgrigas",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_13.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
