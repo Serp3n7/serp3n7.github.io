@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist --dotfiles --remove"
+    "deploy": "gh-pages -d dist --dotfiles --remove ."
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
